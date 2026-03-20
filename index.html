@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shield Nest — Cyber Resilience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #0b0e1f;
+      --bg-dark: #060814;
+      --accent: #00f0ff;
+      --accent-dark: #00b7cc;
+      --purple: #a855f7;
+      --purple-dark: #7e22ce;
+      --glass: rgba(20, 25, 60, 0.28);
+      --glass-border: rgba(100, 200, 255, 0.14);
+      --text: #e0f0ff;
+      --text-muted: #a3bffa;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(0,240,255,0.07) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(168,85,247,0.06) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    header {
+      height: 100vh;
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 5%;
+      text-align: center;
+    }
+
+    .hero {
+      max-width: 980px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 4.5rem 3rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,240,255,0.08), rgba(168,85,247,0.05), transparent);
+      pointer-events: none;
+    }
+
+    .logo {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(3.2rem, 9vw, 6.8rem);
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent), var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 40px rgba(0,240,255,0.4);
+      margin-bottom: 1.4rem;
+      letter-spacing: -1px;
+    }
+
+    .tagline {
+      font-size: clamp(1.25rem, 4vw, 1.8rem);
+      font-weight: 400;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 0.9rem 2.2rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), #00c4ff);
+      color: #0b0e1f;
+      box-shadow: 0 0 25px rgba(0,240,255,0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 40px rgba(0,240,255,0.7);
+    }
+
+    .btn-outline:hover {
+      background: rgba(0,240,255,0.08);
+      box-shadow: 0 0 30px rgba(0,240,255,0.35);
+    }
+
+    section {
+      padding: 9rem 5% 7rem;
+    }
+
+    h2 {
+      font-family: 'Orbitron', monospace;
+      text-align: center;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      margin-bottom: 4rem;
+      background: linear-gradient(90deg, var(--accent), var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2.2rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5),
+                  0 0 40px rgba(0,240,255,0.25);
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .contact {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .contact p {
+      font-size: 1.15rem;
+      margin: 1.2rem 0;
+      color: var(--text-muted);
+    }
+
+    .contact .highlight {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 5%;
+      background: var(--bg-dark);
+      border-top: 1px solid rgba(0,240,255,0.08);
+      color: #6b7280;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 3.5rem 1.8rem; }
+      section { padding: 6rem 4% 5rem; }
+      .btn-group { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="hero">
+    <div class="logo">Shield Nest</div>
+    <p class="tagline">Advanced Web Security Testing • Red Team Simulations • Vulnerability Intelligence</p>
+    
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">
+        Explore Work
+      </button>
+      <button class="btn btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        Get in Touch
+      </button>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <h2>Selected Engagements</h2>
+  <div class="projects-grid">
+    <div class="card">
+      <h3>Enterprise Web App Pentest</h3>
+      <p>Discovered critical auth bypass, IDOR, and insecure direct object references in a financial SaaS platform. Provided remediation roadmap adopted within 45 days.</p>
+    </div>
+    <div class="card">
+      <h3>API & SQL Injection Deep Audit</h3>
+      <p>Identified 4× blind SQLi, broken access control and mass assignment issues across 18 endpoints. Zero false positives reported.</p>
+    </div>
+    <div class="card">
+      <h3>Client-Side XSS & CSP Hardening</h3>
+      <p>Chained DOM-based XSS → session theft vector. Designed and deployed strict CSP + Trusted Types strategy.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Let's Secure Your Attack Surface</h2>
+  <div class="contact">
+    <p><span class="highlight">📞</span> +94 77 123 4567</p>
+    <p><span class="highlight">📧</span> shieldnest@gmail.com</p>
+    <p><span class="highlight">🔗</span> linkedin.com/company/shieldnest</p>
+    <p style="margin-top:2.5rem; font-style:italic;">
+      Boutique cybersecurity — fast, discreet, no-nonsense.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Shield Nest. All engagements confidential. Crafted with precision.</p>
+</footer>
+
+</body>
+</html>
